@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汤加 Tonga — 从未被殖民的王国</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --royal-deep:#5B1A2E;
+    --royal-mid:#8C2A44;
+    --gold:#D9A441;
+    --ocean:#2E7B93;
+    --sand:#F2E7D8;
+    --paper:#F8F3EB;
+    --ink:#241417;
+    --line: rgba(36,20,23,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  /* ---------- LANG TOGGLE ---------- */
+  #langToggle{
+    position:fixed;top:1.4rem;right:1.4rem;z-index:1000;
+    display:flex;align-items:center;
+    background:rgba(91,26,46,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(248,243,235,0.35);border-radius:999px;padding:.3rem;
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;
+    cursor:pointer;user-select:none;transition:border-color .3s ease;
+  }
+  #langToggle:hover{border-color:var(--gold);}
+  #langToggle span{padding:.4rem .85rem;border-radius:999px;color:rgba(248,243,235,0.6);transition:color .3s ease, background .3s ease;}
+  #langToggle span.on{background:var(--gold);color:var(--royal-deep);font-weight:500;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:url('https://commons.wikimedia.org/wiki/Special:FilePath/Nuku%20island%2C%20Kapa%2C%20Vava%27u%2C%20Kingdom%20of%20Tonga%20-%20panoramio%20(1).jpg') center/cover no-repeat;filter:saturate(1.05);}
+  .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg, rgba(91,26,46,0.25) 0%, rgba(91,26,46,0.4) 40%, rgba(36,20,23,0.93) 100%);}
+  .hero-content{position:relative;z-index:2;padding:0 6vw 8vh;max-width:980px;}
+  .hero-eyebrow{display:flex;align-items:center;gap:.6em;font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;}
+  .hero-eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);display:inline-block;}
+  .hero h1{font-size:clamp(2.6rem, 7vw, 5.6rem);line-height:1.02;margin-bottom:1.1rem;}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero p{font-size:clamp(1rem,1.6vw,1.2rem);max-width:580px;color:rgba(248,243,235,0.88);font-weight:400;}
+  .hero-scrollcue{position:absolute;bottom:2.4rem;left:6vw;z-index:2;display:flex;align-items:center;gap:.7em;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:rgba(248,243,235,0.75);}
+  .hero-scrollcue .line{width:1px;height:34px;background:rgba(248,243,235,0.5);position:relative;overflow:hidden;}
+  .hero-scrollcue .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);animation:drip 2.2s ease-in-out infinite;}
+  @keyframes drip{0%{top:-100%;}60%{top:100%;}100%{top:100%;}}
+
+  /* ---------- STAT BAR ---------- */
+  .statbar{background:var(--royal-deep);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:2.6rem 1.5rem;text-align:center;border-right:1px solid rgba(248,243,235,0.14);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Fraunces',serif;font-size:clamp(1.7rem,3vw,2.6rem);color:var(--gold);}
+  .stat .lbl{margin-top:.4rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em;color:rgba(248,243,235,0.68);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:7rem 6vw;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem;border-bottom:1px solid var(--line);padding-bottom:1.6rem;}
+  .section-head .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--royal-mid);}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+
+  /* ---------- 概况 / GEOGRAPHY ---------- */
+  .geo{background:var(--paper);}
+  .geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .geo-grid p{margin-bottom:1.2rem;max-width:52ch;color:#4A3238;}
+  .geo-grid .lede{font-size:1.15rem;color:var(--ink);font-weight:500;}
+  .map-frame{border-radius:2px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(91,26,46,0.4);}
+  .map-frame iframe{width:100%;height:420px;display:block;border:0;}
+  .map-cap{margin-top:.8rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#8a7278;letter-spacing:.02em;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--royal-deep);color:#fff;}
+  .gallery .section-head{border-bottom-color:rgba(248,243,235,0.18);}
+  .gallery .section-head .tag{color:var(--gold);}
+  .gallery p.intro{max-width:60ch;color:rgba(248,243,235,0.78);margin-bottom:3rem;}
+  .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:1rem;}
+  .gallery-grid figure{position:relative;overflow:hidden;border-radius:2px;margin:0;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.06);}
+  .gallery-grid figure.tall{grid-row:span 2;}
+  .gallery-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.03em;background:linear-gradient(0deg, rgba(36,20,23,0.85), transparent);color:#fff;}
+
+  /* ---------- 火山 / SIGNATURE VISUAL ---------- */
+  .eruption{background:var(--paper);}
+  .eruption-inner{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:center;}
+  .eruption p{color:#4A3238;max-width:50ch;margin-bottom:1.1rem;}
+  .eruption .lede{font-size:1.15rem;color:var(--ink);font-weight:500;}
+  .eruption-widget{position:relative;aspect-ratio:480/300;border-radius:4px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(91,26,46,0.4);}
+  .eruption-widget img{width:100%;height:100%;object-fit:cover;display:block;}
+  .eruption-widget::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(36,20,23,0.82) 0%, rgba(36,20,23,0.1) 45%, transparent 70%);}
+  .eruption-widget-text{position:absolute;left:1.8rem;bottom:1.4rem;right:1.8rem;z-index:2;}
+  .eruption-widget-text .title{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.03em;color:#fff;margin-bottom:.5rem;}
+  .eruption-caption{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,0.82);flex-wrap:wrap;gap:.4rem .8rem;}
+
+  /* ---------- 王国与鲸 / PRIDE ---------- */
+  .pride{background:var(--ocean);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .pride .section-head{border-bottom-color:rgba(248,243,235,0.24);}
+  .pride .section-head .tag{color:var(--gold);}
+  .pride p{color:rgba(248,243,235,0.88);max-width:52ch;margin-bottom:1.1rem;}
+  .pride ul{list-style:none;margin-top:1.6rem;}
+  .pride li{display:flex;gap:1rem;padding:1rem 0;border-top:1px solid rgba(248,243,235,0.22);font-size:.95rem;color:#fff;}
+  .pride li:last-child{border-bottom:1px solid rgba(248,243,235,0.22);}
+  .pride li .k{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:.8rem;min-width:6.5em;}
+  .pride-visual{aspect-ratio:4/5;background:url('https://commons.wikimedia.org/wiki/Special:FilePath/Humpback%20whales%20in%20singing%20position.jpg') center/cover;border-radius:4px;position:relative;box-shadow:0 30px 70px -30px rgba(0,0,0,0.45);}
+  .pride-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg, rgba(217,164,65,0.25), rgba(36,20,23,0.15));mix-blend-mode:multiply;}
+
+  /* ---------- 视频 / FIELD FOOTAGE ---------- */
+  .field{background:var(--sand);}
+  .field .section-head{border-bottom-color:rgba(36,20,23,0.15);}
+  .field-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .field p{color:#5A4536;max-width:48ch;margin-bottom:1.1rem;}
+  .field .lede{font-size:1.1rem;color:var(--ink);font-weight:500;}
+  .video-frame{position:relative;border-radius:2px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(91,26,46,0.4);aspect-ratio:16/9;}
+  .video-frame iframe{width:100%;height:100%;display:block;border:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--royal-deep);color:rgba(248,243,235,0.65);padding:3.5rem 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.03em;}
+  footer strong{color:#fff;font-family:'Fraunces',serif;font-size:1rem;font-weight:600;letter-spacing:0;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:860px){
+    .statbar{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .geo-grid,.eruption-inner,.pride,.field-inner{grid-template-columns:1fr;gap:2.4rem;}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px;}
+    .gallery-grid figure.tall{grid-row:span 1;grid-column:span 2;}
+    section{padding:4.5rem 6vw;}
+    .pride-visual{order:-1;aspect-ratio:16/9;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .hero-scrollcue .line::after{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div id="langToggle" onclick="setLang(currentLang==='zh'?'en':'zh')">
+    <span id="langZh" class="on">中</span><span id="langEn">EN</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="t-eyebrow">南太平洋 · 波利尼西亚 · 173座岛屿</div>
+      <h1 id="t-h1">汤加<br><em>Tonga</em></h1>
+      <p id="t-hero-p">南太平洋岛国中唯一从未被殖民、至今仍保留君主制的国家，被库克船长称为"友好群岛"。这里既能与座头鲸同游，也曾亲历21世纪以来最猛烈的一次火山喷发。</p>
+    </div>
+    <div class="hero-scrollcue"><div class="line"></div><span id="t-scroll">向下滚动</span></div>
+  </section>
+
+  <div class="statbar">
+    <div class="stat"><div class="num mono">747 km²</div><div class="lbl" id="t-stat1">国土总面积</div></div>
+    <div class="stat"><div class="num mono">~106,000</div><div class="lbl" id="t-stat2">全国人口</div></div>
+    <div class="stat"><div class="num mono">173</div><div class="lbl" id="t-stat3">岛屿总数</div></div>
+    <div class="stat"><div class="num mono">1970</div><div class="lbl" id="t-stat4">脱离英国保护独立</div></div>
+  </div>
+
+  <section class="geo reveal">
+    <div class="section-head">
+      <h2 id="t-geo-h2">三大群岛的王国</h2>
+      <div class="tag" id="t-geo-tag">Geography · 地理</div>
+    </div>
+    <div class="geo-grid">
+      <div>
+        <p class="lede" id="t-geo-p1">汤加由汤加塔布、哈派、瓦瓦乌三大群岛及埃瓦、纽阿等零星小岛组成，共173座岛屿，其中36座有人居住。首都努库阿洛法位于最大的岛屿汤加塔布岛，全国约七成人口集中于此。</p>
+        <p id="t-geo-p2">1773年，英国航海家库克船长造访此地，被当地人的热情款待打动，将其命名为"友好群岛"。汤加是南太平洋诸岛国中唯一从未沦为殖民地的国家，君主制度延续至今，是太平洋岛国中仅存的君主立宪制国家。</p>
+        <p id="t-geo-p3">汤加地处环太平洋火山带，东侧为珊瑚岛链，西侧多为火山岛链，是名副其实的"火山王国"——2022年初那场震惊世界的海底火山喷发，正是发生在这条西部火山链上。</p>
+      </div>
+      <div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1862667.1037475516!2d-175.7654022565599!3d-19.906543797714974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7193b644bb9fd01d%3A0xf36dcccac55ee2a9!2z5rGk5Yqg!5e1!3m2!1szh-CN!2sus!4v1784455849155!5m2!1szh-CN!2sus" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="map-cap" id="t-map-cap">GOOGLE MAPS — 汤加在南太平洋的位置</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery reveal">
+    <div class="section-head">
+      <h2 id="t-gal-h2">从瓦瓦乌到努库阿洛法</h2>
+      <div class="tag" id="t-gal-tag">Scenery · 风光</div>
+    </div>
+    <p class="intro" id="t-gal-intro">瓦瓦乌群岛静谧的锚地与首都努库阿洛法的市井气息，共同构成了汤加的两种面貌——一半是度假天堂，一半是有着悠久王室传统的生活现场。</p>
+    <div class="gallery-grid">
+      <figure class="tall">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nuku%20island%2C%20Kapa%2C%20Vava%27u%2C%20Kingdom%20of%20Tonga%20-%20panoramio%20(1).jpg" alt="瓦瓦乌努库岛">
+        <figcaption id="t-cap1">瓦瓦乌 · 努库岛</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nukualofa%20Tonga%207.jpg" alt="努库阿洛法市景">
+        <figcaption id="t-cap2">努库阿洛法 · 首都市景</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nuku%20Island%20Vava%27u.jpg" alt="瓦瓦乌努库岛风光">
+        <figcaption id="t-cap3">瓦瓦乌群岛 · 锚地</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Humpback%20whales%20fin.jpg" alt="座头鲸鳍">
+        <figcaption id="t-cap4">座头鲸 · 尾鳍出水</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Humpback%20whales%20in%20singing%20position.jpg" alt="座头鲸唱歌姿态">
+        <figcaption id="t-cap5">座头鲸 · 深潜歌唱</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="eruption reveal">
+    <div class="section-head">
+      <h2 id="t-er-h2">21世纪以来最猛烈的一次喷发</h2>
+      <div class="tag" id="t-er-tag">Hunga Tonga · 2022年火山喷发</div>
+    </div>
+    <div class="eruption-inner">
+      <div>
+        <p class="lede" id="t-er-p1">2022年1月15日，洪加汤加－洪加哈阿帕伊海底火山剧烈喷发，是1991年皮纳图博火山喷发以来全球最猛烈的一次火山活动。</p>
+        <p id="t-er-p2">美国国家航空航天局评估，此次爆炸威力"是广岛原子弹的数百倍"；火山灰柱从70公里外的首都努库阿洛法都清晰可见，海啸波及整个太平洋沿岸，无人居住的托富阿岛更录得高达45米的海啸爬升高度。</p>
+        <p id="t-er-p3">这场喷发一度切断汤加与外界的海底通讯电缆，全国陷入数日的信息孤岛状态——世界通过卫星影像，才第一次看清这场喷发的真实规模。</p>
+      </div>
+      <div class="eruption-widget">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hungatonga%20goes%202022015%20lrg.jpg" alt="洪加汤加火山喷发卫星图">
+        <div class="eruption-widget-text">
+          <div class="title mono" id="t-er-svg1">NASA 卫星影像 · 2022年1月15日</div>
+          <div class="eruption-caption">
+            <span id="t-ec1">近1991年皮纳图博以来最强</span>
+            <span id="t-ec2">灰柱高度超50公里</span>
+            <span id="t-ec3">海啸波及全太平洋</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pride reveal">
+    <div>
+      <div class="section-head">
+        <h2 id="t-pr-h2">王座与鲸歌</h2>
+        <div class="tag" id="t-pr-tag">Kingdom & Whales · 王国与鲸</div>
+      </div>
+      <p id="t-pr-p">1875年立宪，1900年成为英国保护国但保有内政自主，1970年正式独立——汤加是太平洋岛国中，唯一从未真正丧失主权、延续至今的君主国。而每年七月到十月，另一群"访客"会从南极洲洄游数千公里，来到汤加温暖的海域繁育后代。</p>
+      <ul>
+        <li><span class="k mono" id="t-pr-k1">王室</span><span id="t-pr-v1">现任国王图普六世，是太平洋岛国中唯一在位的君主</span></li>
+        <li><span class="k mono" id="t-pr-k2">共游</span><span id="t-pr-v2">汤加是全球少数可合法下水与座头鲸同游的国家之一</span></li>
+        <li><span class="k mono" id="t-pr-k3">禁令</span><span id="t-pr-v3">1978年国王颁布法令，全面禁止捕鲸，为鲸群提供长期庇护</span></li>
+        <li><span class="k mono" id="t-pr-k4">追问</span><span id="t-pr-v4">一个从未被殖民的王国，与一群跨越大洋回到同一片海域的鲸鱼，是否都在讲述同一种"归属"？</span></li>
+      </ul>
+    </div>
+    <div class="pride-visual"></div>
+  </section>
+
+  <section class="field reveal">
+    <div class="section-head">
+      <h2 id="t-field-h2">旅行者眼中的汤加</h2>
+      <div class="tag" id="t-field-tag">Field Footage · 民间影像</div>
+    </div>
+    <div class="field-inner">
+      <div class="video-frame">
+        <iframe id="fieldVideoFrame" src="https://www.youtube.com/embed/p7wtk7g1KQI" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div>
+        <p class="lede" id="t-field-p1">相比几个更热门的南太平洋目的地，汤加的旅游开发程度并不算高，却因"可以合法与鲸共游"而在潜水与自然旅行圈内小有名气。</p>
+        <p id="t-field-p2">独立旅行者的镜头记录下瓦瓦乌群岛的跳岛航行、与座头鲸近距离接触的震撼瞬间，也记录下这个"友好群岛"名副其实的松弛日常。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong id="t-foot-title">汤加 · Tonga</strong><br><span id="t-foot1">波利尼西亚 · 南太平洋 · 独立于 1970 年</span></div>
+    <div id="t-foot2">地图：Google Maps ｜ 影像：Wikimedia Commons（CC BY / CC BY-SA / PD NASA）｜ 视频：YouTube<br>数据参考：维基百科、新华丝路、NASA 公开资料</div>
+  </footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  items.forEach(el=>io.observe(el));
+
+  const translations = {
+    't-eyebrow': {zh:'南太平洋 · 波利尼西亚 · 173座岛屿', en:'South Pacific · Polynesia · 173 Islands'},
+    't-h1': {zh:'汤加<br><em>Tonga</em>', en:'Tonga<br><em>The Friendly Islands</em>'},
+    't-hero-p': {zh:'南太平洋岛国中唯一从未被殖民、至今仍保留君主制的国家，被库克船长称为"友好群岛"。这里既能与座头鲸同游，也曾亲历21世纪以来最猛烈的一次火山喷发。', en:'The only South Pacific island nation never colonized, still ruled by its own monarchy — Captain Cook named it "The Friendly Islands." Here you can swim alongside humpback whales, and it\'s also where the most violent volcanic eruption of the 21st century took place.'},
+    't-scroll': {zh:'向下滚动', en:'Scroll down'},
+    't-stat1': {zh:'国土总面积', en:'Total land area'},
+    't-stat2': {zh:'全国人口', en:'Population'},
+    't-stat3': {zh:'岛屿总数', en:'Total islands'},
+    't-stat4': {zh:'脱离英国保护独立', en:'Independence from UK protection'},
+    't-geo-h2': {zh:'三大群岛的王国', en:'A Kingdom of Three Island Groups'},
+    't-geo-tag': {zh:'Geography · 地理', en:'Geography'},
+    't-geo-p1': {zh:'汤加由汤加塔布、哈派、瓦瓦乌三大群岛及埃瓦、纽阿等零星小岛组成，共173座岛屿，其中36座有人居住。首都努库阿洛法位于最大的岛屿汤加塔布岛，全国约七成人口集中于此。', en:'Tonga consists of the Tongatapu, Ha\'apai, and Vava\'u island groups, plus outlying islands like \'Eua and Niuas — 173 islands in total, 36 of them inhabited. The capital, Nuku\'alofa, sits on the largest island, Tongatapu, home to roughly 70% of the population.'},
+    't-geo-p2': {zh:'1773年，英国航海家库克船长造访此地，被当地人的热情款待打动，将其命名为"友好群岛"。汤加是南太平洋诸岛国中唯一从未沦为殖民地的国家，君主制度延续至今，是太平洋岛国中仅存的君主立宪制国家。', en:'In 1773, British navigator Captain Cook visited and, struck by the warm hospitality he received, named it "The Friendly Islands." Tonga is the only South Pacific island nation never to have become a colony, and remains the sole constitutional monarchy left among Pacific island states.'},
+    't-geo-p3': {zh:'汤加地处环太平洋火山带，东侧为珊瑚岛链，西侧多为火山岛链，是名副其实的"火山王国"——2022年初那场震惊世界的海底火山喷发，正是发生在这条西部火山链上。', en:'Sitting on the Pacific Ring of Fire, Tonga has a coral island chain to the east and a volcanic island chain to the west, earning it the nickname "Kingdom of Volcanoes" — and it was on that western volcanic chain that the world-shaking eruption of early 2022 took place.'},
+    't-map-cap': {zh:'GOOGLE MAPS — 汤加在南太平洋的位置', en:'GOOGLE MAPS — Tonga\'s location in the South Pacific'},
+    't-gal-h2': {zh:'从瓦瓦乌到努库阿洛法', en:'From Vava\'u to Nuku\'alofa'},
+    't-gal-tag': {zh:'Scenery · 风光', en:'Scenery'},
+    't-gal-intro': {zh:'瓦瓦乌群岛静谧的锚地与首都努库阿洛法的市井气息，共同构成了汤加的两种面貌——一半是度假天堂，一半是有着悠久王室传统的生活现场。', en:'The quiet anchorages of Vava\'u and the everyday bustle of the capital Nuku\'alofa make up Tonga\'s two faces — half tropical getaway, half the living stage of a centuries-old royal tradition.'},
+    't-cap1': {zh:'瓦瓦乌 · 努库岛', en:'Vava\'u · Nuku Island'},
+    't-cap2': {zh:'努库阿洛法 · 首都市景', en:'Nuku\'alofa · Capital cityscape'},
+    't-cap3': {zh:'瓦瓦乌群岛 · 锚地', en:'Vava\'u Islands · Anchorage'},
+    't-cap4': {zh:'座头鲸 · 尾鳍出水', en:'Humpback whale · Fin breaching'},
+    't-cap5': {zh:'座头鲸 · 深潜歌唱', en:'Humpback whale · Singing position'},
+    't-er-h2': {zh:'21世纪以来最猛烈的一次喷发', en:'The Most Violent Eruption of the 21st Century'},
+    't-er-tag': {zh:'Hunga Tonga · 2022年火山喷发', en:'Hunga Tonga · 2022 Eruption'},
+    't-er-p1': {zh:'2022年1月15日，洪加汤加－洪加哈阿帕伊海底火山剧烈喷发，是1991年皮纳图博火山喷发以来全球最猛烈的一次火山活动。', en:'On January 15, 2022, the Hunga Tonga–Hunga Ha\'apai submarine volcano erupted violently — the most powerful volcanic event on Earth since Mount Pinatubo in 1991.'},
+    't-er-p2': {zh:'美国国家航空航天局评估，此次爆炸威力"是广岛原子弹的数百倍"；火山灰柱从70公里外的首都努库阿洛法都清晰可见，海啸波及整个太平洋沿岸，无人居住的托富阿岛更录得高达45米的海啸爬升高度。', en:'NASA estimated the blast was "hundreds of times more powerful" than the Hiroshima bomb. The ash plume was clearly visible from the capital, Nuku\'alofa, 70 km away, and the resulting tsunami reached coastlines across the Pacific — the uninhabited island of Tofua recorded a run-up height as high as 45 meters.'},
+    't-er-p3': {zh:'这场喷发一度切断汤加与外界的海底通讯电缆，全国陷入数日的信息孤岛状态——世界通过卫星影像，才第一次看清这场喷发的真实规模。', en:'The eruption severed Tonga\'s undersea communications cable, cutting the country off from the outside world for days — it was only through satellite imagery that the rest of the world first grasped the true scale of what had happened.'},
+    't-er-svg1': {zh:'NASA 卫星影像 · 2022年1月15日', en:'NASA satellite imagery · January 15, 2022'},
+    't-ec1': {zh:'近1991年皮纳图博以来最强', en:'Strongest since Pinatubo, 1991'},
+    't-ec2': {zh:'灰柱高度超50公里', en:'Ash plume over 50 km high'},
+    't-ec3': {zh:'海啸波及全太平洋', en:'Tsunami felt across the Pacific'},
+    't-pr-h2': {zh:'王座与鲸歌', en:'The Throne and the Whale Song'},
+    't-pr-tag': {zh:'Kingdom & Whales · 王国与鲸', en:'Kingdom & Whales'},
+    't-pr-p': {zh:'1875年立宪，1900年成为英国保护国但保有内政自主，1970年正式独立——汤加是太平洋岛国中，唯一从未真正丧失主权、延续至今的君主国。而每年七月到十月，另一群"访客"会从南极洲洄游数千公里，来到汤加温暖的海域繁育后代。', en:'A constitution in 1875, British protectorate status from 1900 while retaining domestic self-rule, and full independence in 1970 — Tonga is the only Pacific island nation whose monarchy has never truly lost sovereignty. And every July through October, another set of "visitors" migrates thousands of kilometers from Antarctica to breed in Tonga\'s warm waters.'},
+    't-pr-k1': {zh:'王室', en:'Monarchy'},
+    't-pr-v1': {zh:'现任国王图普六世，是太平洋岛国中唯一在位的君主', en:'The current monarch, King Tupou VI, is the only reigning king among Pacific island nations'},
+    't-pr-k2': {zh:'共游', en:'Swim With Whales'},
+    't-pr-v2': {zh:'汤加是全球少数可合法下水与座头鲸同游的国家之一', en:'Tonga is one of the few countries in the world where swimming with humpback whales is legal'},
+    't-pr-k3': {zh:'禁令', en:'Whaling Ban'},
+    't-pr-v3': {zh:'1978年国王颁布法令，全面禁止捕鲸，为鲸群提供长期庇护', en:'A 1978 royal decree banned whaling outright, offering long-term protection to the whale population'},
+    't-pr-k4': {zh:'追问', en:'The question'},
+    't-pr-v4': {zh:'一个从未被殖民的王国，与一群跨越大洋回到同一片海域的鲸鱼，是否都在讲述同一种"归属"？', en:'A kingdom that was never colonized, and whales that cross an ocean to return to the same waters year after year — are they both, in their own way, telling the same story about belonging?'},
+    't-field-h2': {zh:'旅行者眼中的汤加', en:'Tonga, Through a Traveler\'s Eyes'},
+    't-field-tag': {zh:'Field Footage · 民间影像', en:'Field Footage'},
+    't-field-p1': {zh:'相比几个更热门的南太平洋目的地，汤加的旅游开发程度并不算高，却因"可以合法与鲸共游"而在潜水与自然旅行圈内小有名气。', en:'Compared to some of the more popular South Pacific destinations, Tonga remains relatively undeveloped for tourism — but it\'s well known in diving and nature-travel circles for one thing: legally swimming with whales.'},
+    't-field-p2': {zh:'独立旅行者的镜头记录下瓦瓦乌群岛的跳岛航行、与座头鲸近距离接触的震撼瞬间，也记录下这个"友好群岛"名副其实的松弛日常。', en:'Independent travelers\' footage captures island-hopping through the Vava\'u group, breathtaking close encounters with humpback whales, and the genuinely relaxed everyday pace that gives "The Friendly Islands" its name.'},
+    't-foot1': {zh:'波利尼西亚 · 南太平洋 · 独立于 1970 年', en:'Polynesia · South Pacific · Independent since 1970'},
+    't-foot-title': {zh:'汤加 · Tonga', en:'Tonga'},
+    't-foot2': {zh:'地图：Google Maps ｜ 影像：Wikimedia Commons（CC BY / CC BY-SA / PD NASA）｜ 视频：YouTube<br>数据参考：维基百科、新华丝路、NASA 公开资料', en:'Map: Google Maps ｜ Imagery: Wikimedia Commons (CC BY / CC BY-SA / PD NASA) ｜ Video: YouTube<br>Data: Wikipedia, Xinhua Silk Road, NASA public sources'}
+  };
+
+  const pageMeta = {
+    zh:{title:'汤加 Tonga — 从未被殖民的王国', lang:'zh-CN'},
+    en:{title:'Tonga — The Kingdom Never Colonized', lang:'en'}
+  };
+
+  const fieldVideo = {
+    zh: 'https://www.youtube.com/embed/p7wtk7g1KQI',
+    en: 'https://www.youtube.com/embed/YTbbf8xfuVc'
+  };
+
+  let currentLang = 'zh';
+
+  function setLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = pageMeta[lang].lang;
+    document.title = pageMeta[lang].title;
+    document.getElementById('langZh').classList.toggle('on', lang==='zh');
+    document.getElementById('langEn').classList.toggle('on', lang==='en');
+    const fv = document.getElementById('fieldVideoFrame');
+    if(fv && fv.src !== fieldVideo[lang]) fv.src = fieldVideo[lang];
+    Object.keys(translations).forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.innerHTML = translations[id][lang];
+    });
+  }
+</script>
+
+</body>
+</html>
